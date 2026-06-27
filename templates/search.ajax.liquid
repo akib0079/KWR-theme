@@ -1,0 +1,21 @@
+{% paginate search.results by 50 %}
+<div class="section">
+<div class="kw-search_content" data-ajax-container="products">
+    {% if search.performed %}
+        {% if search.results != empty %}
+            <div class="kw-search_grid">
+                {% for product in search.results %}
+                    {%- if product.price > 0 -%}
+                        {% render 'product-block-alt', product: product %}
+                    {% endif %}
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="placeholder-text">{{'accessibility.search_results_no_results' | t: query: search.terms }}</p>
+        {% endif %}
+    {% else %}
+        <p class="placeholder-text">{{'accessibility.ajax_search' | t}}</p>
+    {% endif %}
+</div>
+</div>
+{% endpaginate %}
